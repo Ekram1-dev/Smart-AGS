@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Alertes intelligentes</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .alertes-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .alerte-card, .prediction-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #65283f;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .alerte-card h3, .prediction-card h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .alerte-card p, .prediction-card p {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .card-rupture { border-left-color: #dc3545; }
+        .card-faible { border-left-color: #f0ad4e; }
+        .card-normal { border-left-color: #28a745; }
+
+        .alertes-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .alertes-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .alertes-actions input,
+        .alertes-actions select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .alertes-actions input { min-width: 220px; }
+        .alertes-actions select { min-width: 160px; }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table-responsive table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        .table-responsive th,
+        .table-responsive td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .table-responsive th {
+            background: #65283f;
+            color: white;
+        }
+
+        .etat {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .etat-rupture {
+            color: #b02a37;
+            background: #f8d7da;
+        }
+
+        .etat-faible {
+            color: #856404;
+            background: #fff3cd;
+        }
+
+        .etat-normal {
+            color: #146c43;
+            background: #d1e7dd;
+        }
+
+        .etat-indisponible {
+            color: #555;
+            background: #eee;
+        }
+
+        .prediction-section {
+            margin-top: 30px;
+        }
+
+        .prediction-section h2 {
+            color: #65283f;
+            margin-bottom: 8px;
+        }
+
+        .prediction-description {
+            color: #777;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 18px 0;
+        }
+
+        .prediction-card {
+            border-left-color: #f0ad4e;
+        }
+
+        .prediction-card p {
+            color: #65283f;
+        }
+
+        .prediction-card small {
+            color: #777;
+        }
+
+        .prediction-table td {
+            white-space: normal;
+            min-width: 110px;
+        }
+
+        .btn-actualiser {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #65283f;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-actualiser:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .message-vide {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        .message-info {
+            padding: 14px;
+            background: #fff8e8;
+            border-radius: 8px;
+            color: #76551b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .alertes-icon {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alertes-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        @media (max-width: 700px) {
+            .alertes-stats,
+            .prediction-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link active">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="nomUtilisateur">Utilisateur</strong>
+                <small id="roleUtilisateur">Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Alertes de stock</h2>
+                <p>Surveillez les niveaux et anticipez les ruptures.</p>
+            </div>
+            <span id="date" class="date"></span>
+        </header>
+
+        <section class="welcome">
+            <h1>
+                <i data-lucide="activity"></i>
+                Surveillance intelligente du stock
+            </h1>
+            <p>
+                Suivez les niveaux de stock et anticipez les risques
+                de rupture grâce aux ventes enregistrées.
+            </p>
+        </section>
+        <section class="alertes-stats">
+
+            <div class="alerte-card card-rupture">
+                <h3 class="alertes-icon">
+                    <i data-lucide="alert-circle"></i>
+                    Produits en rupture
+                </h3>
+                <p id="nombreRupture">0</p>
+            </div>
+
+            <div class="alerte-card card-faible">
+                <h3 class="alertes-icon">
+                    <i data-lucide="alert-triangle"></i>
+                    Stock faible
+                </h3>
+                <p id="nombreFaible">0</p>
+            </div>
+
+            <div class="alerte-card card-normal">
+                <h3 class="alertes-icon">
+                    <i data-lucide="check-circle"></i>
+                    Stock normal
+                </h3>
+                <p id="nombreNormal">0</p>
+            </div>
+
+        </section>
+        <section class="alertes-panel">
+
+            <div class="alertes-actions">
+                <h2 class="alertes-icon">
+                    <i data-lucide="bell"></i>
+                    Liste des alertes
+                </h2>
+
+                <input
+                    type="search"
+                    id="rechercheAlerte"
+                    placeholder="Rechercher un produit..."
+                >
+
+                <select id="filtreAlerte">
+                    <option value="tous">Tous les produits</option>
+                    <option value="rupture">Rupture de stock</option>
+                    <option value="faible">Stock faible</option>
+                    <option value="normal">Stock normal</option>
+                </select>
+
+                <button class="btn-actualiser" id="actualiserAlertes">
+                    <i data-lucide="refresh-cw"></i>
+                    Actualiser
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Produit</th>
+                            <th>Catégorie</th>
+                            <th>Quantité disponible</th>
+                            <th>Seuil minimum</th>
+                            <th>État du stock</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listeAlertes">
+                        <tr>
+                            <td colspan="6" class="message-vide">
+                                Chargement des produits...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+        <section class="alertes-panel prediction-section">
+
+            <h2 class="alertes-icon">
+                <i data-lucide="brain-circuit"></i>
+                Prévision intelligente de rupture
+            </h2>
+
+            <p class="prediction-description">
+                Analyse des ventes des 30 derniers jours pour estimer
+                la durée restante du stock et les besoins de réapprovisionnement.
+            </p>
+
+            <div class="prediction-grid">
+
+                <div class="prediction-card">
+                    <h3 class="alertes-icon">
+                        <i data-lucide="calendar-days"></i>
+                        Période d'analyse
+                    </h3>
+                    <p>30 jours</p>
+                    <small>Historique des ventes</small>
+                </div>
+
+                <div class="prediction-card">
+                    <h3 class="alertes-icon">
+                        <i data-lucide="alert-octagon"></i>
+                        Produits à risque urgent
+                    </h3>
+                    <p id="nombreUrgent">0</p>
+                    <small>Rupture estimée sous 7 jours</small>
+                </div>
+
+                <div class="prediction-card">
+                    <h3 class="alertes-icon">
+                        <i data-lucide="chart-line"></i>
+                        Prévisions disponibles
+                    </h3>
+                    <p id="nombrePrevisions">0</p>
+                    <small>Produits avec ventes enregistrées</small>
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+                <table class="prediction-table">
+
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Ventes / 30 jours</th>
+                            <th>Moyenne / jour</th>
+                            <th>Jours restants</th>
+                            <th>Date estimée de rupture</th>
+                            <th>Niveau de risque</th>
+                            <th>Quantité recommandée</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listePrevisions">
+                        <tr>
+                            <td colspan="7" class="message-vide">
+                                Chargement des prévisions...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="message-info">
+                <strong>Remarque :</strong>
+                Les prévisions sont des estimations calculées à partir
+                des ventes enregistrées. Leur précision dépend de la quantité
+                et de la régularité des données disponibles.
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Smart-AGS - Gestion intelligente des stocks.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/alertes.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Gestion des entreprises</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #65283f;
+            margin-bottom: 7px;
+        }
+
+        .stats-entreprises {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-entreprise {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .stat-entreprise h3 {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-entreprise p {
+            color: #65283f;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .entreprise-form {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+
+        .entreprise-form h2,
+        .entreprise-list h2 {
+            color: #65283f;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 100%;
+            background: white;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #65283f;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #843653;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #777;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .entreprise-list {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .entreprise-list table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .entreprise-list th,
+        .entreprise-list td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .entreprise-list th {
+            background: #65283f;
+            color: white;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            border: none;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            margin: 2px;
+        }
+
+        .btn-edit {
+            background: #e69532;
+        }
+
+        .btn-delete {
+            background: #d64545;
+        }
+
+        .statut-actif {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .statut-inactif {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .entreprise-form,
+            .entreprise-list {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link active">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="sidebarNomUtilisateur">Utilisateur</strong>
+                <small id="sidebarRoleUtilisateur">Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Gestion des entreprises</h2>
+                <p>Administration des entreprises enregistrées.</p>
+            </div>
+            <span id="date" class="date"></span>
+        </header>
+
+        <section class="page-header">
+            <div>
+                <h1>
+                    <i data-lucide="building-2"></i>
+                    Gestion des entreprises
+                </h1>
+                <p>Gérer les entreprises enregistrées dans Smart-AGS.</p>
+            </div>
+        </section>
+        <section class="stats-entreprises">
+
+            <div class="stat-entreprise">
+                <h3>
+                    <i data-lucide="building"></i>
+                    Total des entreprises
+                </h3>
+                <p id="totalEntreprises">0</p>
+            </div>
+
+            <div class="stat-entreprise">
+                <h3>
+                    <i data-lucide="building-2"></i>
+                    Entreprises actives
+                </h3>
+                <p id="entreprisesActives">0</p>
+            </div>
+
+        </section>
+        <section class="entreprise-form">
+
+            <h2>
+                <i data-lucide="plus-circle"></i>
+                Ajouter une entreprise
+            </h2>
+
+            <form id="formEntreprise">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nomEntreprise">Nom de l'entreprise</label>
+                        <input
+                            type="text"
+                            id="nomEntreprise"
+                            placeholder="Ex : Société Atlas"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="iceEntreprise">ICE</label>
+                        <input
+                            type="text"
+                            id="iceEntreprise"
+                            placeholder="Identifiant Commun de l'Entreprise"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adresseEntreprise">Adresse</label>
+                        <input
+                            type="text"
+                            id="adresseEntreprise"
+                            placeholder="Adresse de l'entreprise"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephoneEntreprise">Téléphone</label>
+                        <input
+                            type="tel"
+                            id="telephoneEntreprise"
+                            placeholder="Ex : 0612345678"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailEntreprise">Adresse e-mail</label>
+                        <input
+                            type="email"
+                            id="emailEntreprise"
+                            placeholder="contact@entreprise.ma"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsableEntreprise">Responsable</label>
+                        <input
+                            type="text"
+                            id="responsableEntreprise"
+                            placeholder="Nom du responsable"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statutEntreprise">Statut</label>
+                        <select id="statutEntreprise">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="btn-primary" id="btnEnregistrer">
+                        <i data-lucide="save"></i>
+                        Ajouter l'entreprise
+                    </button>
+
+                    <button type="reset" class="btn-secondary">
+                        <i data-lucide="rotate-ccw"></i>
+                        Réinitialiser
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+        <section class="entreprise-list">
+
+            <h2>
+                <i data-lucide="list"></i>
+                Liste des entreprises
+            </h2>
+
+            <input
+                type="text"
+                id="rechercheEntreprise"
+                class="search-box"
+                placeholder="Rechercher une entreprise..."
+            >
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>ICE</th>
+                            <th>Adresse</th>
+                            <th>Téléphone</th>
+                            <th>E-mail</th>
+                            <th>Responsable</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listeEntreprises">
+                        <tr>
+                            <td colspan="8">Aucune entreprise enregistrée.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Smart-AGS - Gestion intelligente des stocks.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/entreprises.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

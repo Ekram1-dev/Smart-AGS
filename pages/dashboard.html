@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Dashboard</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-link active"><i data-lucide="layout-dashboard"></i><b>Dashboard</b></a>
+            <a href="produits.html" class="menu-link"><i data-lucide="package"></i><b>Produits</b></a>
+            <a href="categories.html" class="menu-link"><i data-lucide="tags"></i><b>Catégories</b></a>
+            <a href="entrees.html" class="menu-link"><i data-lucide="package-plus"></i><b>Entrées de stock</b></a>
+            <a href="ventes.html" class="menu-link"><i data-lucide="shopping-cart"></i><b>Ventes</b></a>
+            <a href="alertes.html" class="menu-link"><i data-lucide="bell-ring"></i><b>Alertes de stock</b></a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link"><i data-lucide="users"></i><b>Clients</b></a>
+            <a href="fournisseurs.html" class="menu-link"><i data-lucide="truck"></i><b>Fournisseurs</b></a>
+            <a href="utilisateurs.html" class="menu-link"><i data-lucide="user-round"></i><b>Utilisateurs</b></a>
+            <a href="entreprises.html" class="menu-link"><i data-lucide="building-2"></i><b>Entreprises</b></a>
+            <a href="rapports.html" class="menu-link"><i data-lucide="chart-no-axes-combined"></i><b>Rapports</b></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="nomUtilisateur">Utilisateur</strong>
+                <small id="roleUtilisateur">Smart-AGS</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h1>Dashboard</h1>
+                <p class="dashboard-subtitle">Bienvenue dans votre espace de gestion.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-info" id="dateActuelle">Aujourd'hui</div>
+                <button class="dashboard-icon-btn" type="button">
+                    <i data-lucide="bell"></i>
+                </button>
+                <div class="profile-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="welcome-card">
+            <div class="welcome-content">
+                <span class="welcome-label">SMART STOCK MANAGEMENT</span>
+                <h2>Bienvenue sur Smart-AGS</h2>
+                <p>Gérez vos produits, suivez vos ventes et surveillez votre stock en temps réel.</p>
+                <a href="produits.html" class="welcome-button">
+                    Explorer les produits <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="welcome-visual">
+                <div class="welcome-circle">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Vue générale</h2>
+                    <p>Les indicateurs principaux de votre activité</p>
+                </div>
+                <span class="section-tag">EN TEMPS RÉEL</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon burgundy"><i data-lucide="package"></i></span>
+                        <span class="stat-label">INVENTAIRE</span>
+                    </div>
+                    <div class="stat-info">
+                        <p>Total produits</p>
+                        <h3 id="totalProduits">--</h3>
+                        <small>Produits enregistrés</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon orange"><i data-lucide="wallet"></i></span>
+                        <span class="stat-label">REVENUS</span>
+                    </div>
+                    <div class="stat-info">
+                        <p>Total des ventes</p>
+                        <h3 id="totalVentes">--</h3>
+                        <small>Nombre de ventes</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon green"><i data-lucide="chart-line"></i></span>
+                        <span class="stat-label">STOCK</span>
+                    </div>
+                    <div class="stat-info">
+                        <p>Valeur du stock</p>
+                        <h3 id="valeurStock">-- DH</h3>
+                        <small>Valeur actuelle</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-icon red"><i data-lucide="triangle-alert"></i></span>
+                        <span class="stat-label">ALERTES</span>
+                    </div>
+                    <div class="stat-info">
+                        <p>Alertes de stock</p>
+                        <h3 id="totalAlertes">--</h3>
+                        <small>Stocks à surveiller</small>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <h2>État du stock</h2>
+                    <p>Situation actuelle des produits</p>
+                </div>
+                <a href="alertes.html" class="view-link">Toutes les alertes →</a>
+            </div>
+
+            <div class="stock-grid">
+
+                <article class="stock-card stock-normal">
+                    <div class="stock-card-icon"><i data-lucide="circle-check"></i></div>
+                    <div>
+                        <p>Stock normal</p>
+                        <h3 id="stockNormal">--</h3>
+                    </div>
+                    <span class="stock-status">Normal</span>
+                </article>
+
+                <article class="stock-card stock-low">
+                    <div class="stock-card-icon"><i data-lucide="alert-circle"></i></div>
+                    <div>
+                        <p>Stock faible</p>
+                        <h3 id="stockFaible">--</h3>
+                    </div>
+                    <span class="stock-status">Attention</span>
+                </article>
+
+                <article class="stock-card stock-danger">
+                    <div class="stock-card-icon"><i data-lucide="circle-x"></i></div>
+                    <div>
+                        <p>Rupture de stock</p>
+                        <h3 id="stockRupture">--</h3>
+                    </div>
+                    <span class="stock-status">Critique</span>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Activité récente</h2>
+                    <p>Les dernières opérations enregistrées</p>
+                </div>
+            </div>
+
+            <div class="activity-grid">
+
+                <article class="activity-card">
+                    <div class="activity-header">
+                        <div>
+                            <i data-lucide="shopping-bag"></i>
+                            <h3>Dernières ventes</h3>
+                        </div>
+                        <a href="ventes.html">Voir tout →</a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>N° Vente</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dernieresVentes">
+                                <tr>
+                                    <td colspan="3">Chargement...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="activity-card">
+                    <div class="activity-header">
+                        <div>
+                            <i data-lucide="package-plus"></i>
+                            <h3>Dernières entrées</h3>
+                        </div>
+                        <a href="entrees.html">Voir tout →</a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produit</th>
+                                    <th>Fournisseur</th>
+                                    <th>Quantité</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dernieresEntrees">
+                                <tr>
+                                    <td colspan="4">Chargement...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Smart-AGS — Gestion intelligente des stocks et des ventes.
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/dashboard.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Gestion des ventes</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #65283f;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #843653;
+        }
+
+        .sale-form {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+
+        .sale-form h2 {
+            color: #65283f;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 100%;
+        }
+
+        .sale-total {
+            margin-top: 18px;
+            padding: 15px;
+            background: #f7edf1;
+            border-radius: 7px;
+            font-weight: bold;
+            color: #65283f;
+            line-height: 1.9;
+        }
+
+        .form-buttons {
+            margin-top: 18px;
+        }
+
+        .search-input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            max-width: 300px;
+            width: 100%;
+        }
+
+        .sale-table {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border: 1px solid #eee;
+        }
+
+        .sale-table table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        .sale-table th,
+        .sale-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .sale-table th {
+            background: #65283f;
+            color: white;
+        }
+
+        .sale-table tbody tr:hover {
+            background: #faf5f7;
+        }
+
+        .marge-positive {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .marge-negative {
+            color: #d93025;
+            font-weight: bold;
+        }
+
+        .stat-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link active">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="nomUtilisateur">Utilisateur</strong>
+                <small id="roleUtilisateur">Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Gestion des ventes</h2>
+                <p>Enregistrer les ventes et suivre les sorties de stock.</p>
+            </div>
+            <span id="date" class="date"></span>
+        </header>
+
+        <section class="welcome">
+            <h1>Gestion des ventes</h1>
+            <p>Enregistrer les ventes et suivre les sorties de stock.</p>
+        </section>
+
+    
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i data-lucide="receipt"></i>
+                </div>
+                <h3>Total des ventes</h3>
+                <p id="totalVentes">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i data-lucide="shopping-bag"></i>
+                </div>
+                <h3>Quantités vendues</h3>
+                <p id="quantitesVendues">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i data-lucide="banknote"></i>
+                </div>
+                <h3>Chiffre d'affaires</h3>
+                <p id="chiffreAffaires">0 DH</p>
+            </div>
+
+        </section>
+        <section class="sale-form">
+
+            <h2>
+                <i data-lucide="plus-circle"></i>
+                Nouvelle vente
+            </h2>
+
+            <form id="formVente">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="produitVente">Produit</label>
+                        <select id="produitVente" required>
+                            <option value="">Choisir un produit</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientVente">Nom du client</label>
+                        <select id="clientVente" required>
+                            <option value="">Choisir un client</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prixVente">Prix de vente (DH)</label>
+                        <input
+                            type="number"
+                            id="prixVente"
+                            min="0"
+                            step="0.01"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantiteVente">Quantité</label>
+                        <input
+                            type="number"
+                            id="quantiteVente"
+                            min="1"
+                            value="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateVente">Date de vente</label>
+                        <input type="date" id="dateVente" required>
+                    </div>
+
+                </div>
+
+                <div class="sale-total">
+
+                    <div>
+                        <i data-lucide="wallet"></i>
+                        Total à payer :
+                        <span id="totalAPayer">0 DH</span>
+                    </div>
+
+                    <div>
+                        <i data-lucide="boxes"></i>
+                        Stock disponible :
+                        <span id="stockDisponible">-</span>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="primary-btn">
+                        <i data-lucide="save"></i>
+                        Enregistrer la vente
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- HISTORIQUE DES VENTES -->
+        <section class="sale-table">
+
+            <div class="page-actions">
+
+                <h2>
+                    <i data-lucide="history"></i>
+                    Historique des ventes
+                </h2>
+
+                <input
+                    type="search"
+                    id="rechercheVente"
+                    class="search-input"
+                    placeholder="Rechercher une vente..."
+                >
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Produit</th>
+                        <th>Client</th>
+                        <th>Quantité</th>
+                        <th>Prix de vente</th>
+                        <th>CUMP</th>
+                        <th>Coût total</th>
+                        <th>Total vente</th>
+                        <th>Marge</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listeVentes">
+                    <tr>
+                        <td colspan="10">Chargement...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <footer>
+            © 2026 Smart-AGS - Gestion intelligente des stocks.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/ventes.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

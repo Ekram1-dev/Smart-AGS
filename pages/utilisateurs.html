@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Gestion des utilisateurs</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .user-form, .user-list {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+
+        .user-form h2,
+        .user-list h2 {
+            color: #65283f;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 100%;
+            background: white;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #65283f;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .primary-btn:hover {
+            background: #843653;
+        }
+
+        .search-input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            max-width: 300px;
+            width: 100%;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #65283f;
+            color: white;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .edit-btn {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .delete-btn {
+            background: #f8d7da;
+            color: #b02a37;
+        }
+
+        .role-badge {
+            background: #f7edf1;
+            color: #65283f;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link active">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="sidebarNomUtilisateur">Utilisateur</strong>
+                <small id="sidebarRoleUtilisateur">Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Gestion des utilisateurs</h2>
+                <p>Gérez les comptes, les rôles et les accès.</p>
+            </div>
+            <span id="date" class="date"></span>
+        </header>
+
+        <section class="welcome">
+            <h1>
+                <i data-lucide="user-round"></i>
+                Utilisateurs
+            </h1>
+            <p>Gérer les comptes, les rôles et les accès à Smart-AGS.</p>
+        </section>
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i data-lucide="users"></i>
+                </div>
+                <h3>Total utilisateurs</h3>
+                <p id="totalUtilisateurs">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i data-lucide="user-check"></i>
+                </div>
+                <h3>Utilisateurs actifs</h3>
+                <p id="utilisateursActifs">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i data-lucide="user-x"></i>
+                </div>
+                <h3>Utilisateurs inactifs</h3>
+                <p id="utilisateursInactifs">0</p>
+            </div>
+
+        </section>
+        <section class="user-form">
+
+            <h2>
+                <i data-lucide="user-plus"></i>
+                Ajouter un utilisateur
+            </h2>
+
+            <form id="formUtilisateur">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nomUtilisateur">Nom complet</label>
+                        <input type="text" id="nomUtilisateur" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailUtilisateur">Adresse email</label>
+                        <input type="email" id="emailUtilisateur" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephoneUtilisateur">Téléphone</label>
+                        <input type="tel" id="telephoneUtilisateur" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roleUtilisateur">Rôle</label>
+                        <select id="roleUtilisateur" required>
+                            <option value="">Choisir un rôle</option>
+                            <option value="Administrateur">Administrateur</option>
+                            <option value="Responsable">Responsable</option>
+                            <option value="Gestionnaire de stock">Gestionnaire de stock</option>
+                            <option value="Magasinier">Magasinier</option>
+                            <option value="Agent commercial">Agent commercial</option>
+                            <option value="Responsable des achats">Responsable des achats</option>
+                            <option value="Comptable">Comptable</option>
+                            <option value="Caissier">Caissier</option>
+                            <option value="Auditeur">Auditeur</option>
+                            <option value="Gestionnaire des clients">Gestionnaire des clients</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entrepriseUtilisateur">Entreprise</label>
+                        <select id="entrepriseUtilisateur" required>
+                            <option value="">Choisir une entreprise</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statutUtilisateur">Statut</label>
+                        <select id="statutUtilisateur">
+                            <option value="Actif">Actif</option>
+                            <option value="Inactif">Inactif</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn" id="btnUtilisateur">
+                    <i data-lucide="save"></i>
+                    Ajouter l'utilisateur
+                </button>
+
+            </form>
+
+        </section>
+>
+        <section class="user-list">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+
+                <h2>
+                    <i data-lucide="contact"></i>
+                    Liste des utilisateurs
+                </h2>
+
+                <input
+                    type="search"
+                    id="rechercheUtilisateur"
+                    class="search-input"
+                    placeholder="Rechercher un utilisateur..."
+                >
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Rôle</th>
+                            <th>Entreprise</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listeUtilisateurs"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Smart-AGS - Gestion intelligente des stocks.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/utilisateurs.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

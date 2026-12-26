@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Catégories</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link active">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="nomUtilisateur">Administrateur</strong>
+                <small id="roleUtilisateur">Admin Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Gestion des catégories</h2>
+                <p>Organisez et gérez les catégories de vos produits.</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="date" id="date"></span>
+                <button class="notification" onclick="alert('Bienvenue sur Smart-AGS')">
+                    <i data-lucide="bell"></i>
+                </button>
+            </div>
+        </header>
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i data-lucide="tags"></i>
+                </div>
+                <p>Total catégories</p>
+                <h2 id="totalCategories">0</h2>
+                <small>Catégories enregistrées</small>
+            </div>
+
+        </section>
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Catalogue des catégories</h3>
+                    <p>Ajouter, modifier, rechercher et gérer les catégories.</p>
+                </div>
+
+                <button onclick="ouvrirFormulaire()" class="btn-primary">
+                    + Ajouter une catégorie
+                </button>
+            </div>
+            <input
+                type="text"
+                id="recherche"
+                class="search-box"
+                placeholder="Rechercher une catégorie..."
+            >
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom de catégorie</th>
+                            <th>Description</th>
+                            <th>Date de création</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listeCategories"></tbody>
+                </table>
+
+                <p id="messageVide" style="display:none; text-align:center; padding:25px; color:#999;">
+                    Aucune catégorie trouvée.
+                </p>
+
+            </div>
+
+        </section>
+        <section id="categoryForm" class="panel form-container"
+                 style="display:none; margin-top:20px;">
+
+            <h3 id="formTitle">Ajouter une catégorie</h3>
+
+            <form id="formCategorie">
+
+                <input type="hidden" id="categorieId">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="nom">Nom de catégorie</label>
+                        <input
+                            type="text"
+                            id="nom"
+                            placeholder="Exemple : Informatique"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            placeholder="Description de la catégorie..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="btn-primary">
+                        Enregistrer
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="fermerFormulaire()"
+                        class="btn-cancel"
+                    >
+                        Annuler
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer>
+            © 2026 Smart-AGS - Tous droits réservés.
+        </footer>
+
+    </main>
+
+</div>
+<script src="../js/categories.js"></script>
+
+<script>
+    document.getElementById("date").textContent =
+        new Date().toLocaleDateString("fr-FR");
+
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

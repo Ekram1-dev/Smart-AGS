@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Produits</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link active">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+            <a href="analyse_stock.php" class="menu-link">
+    <i data-lucide="chart-no-axes-combined"></i>
+    <b>Analyse du stock</b>
+</a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="nomUtilisateur">Administrateur</strong>
+                <small id="roleUtilisateur">Admin Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Gestion des produits</h2>
+                <p>Gestion et suivi de votre catalogue de produits.</p>
+            </div>
+
+            <div class="top-actions">
+                <span class="date" id="date"></span>
+                <button class="notification" onclick="alert('Bienvenue sur Smart-AGS')">
+                    <i data-lucide="bell"></i>
+                </button>
+            </div>
+        </header>
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i data-lucide="package"></i>
+                </div>
+                <p>Total des produits</p>
+                <h2 id="totalProduits">0</h2>
+                <small>Produits enregistrés</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i data-lucide="check-circle"></i>
+                </div>
+                <p>Stock normal</p>
+                <h2 id="stockNormal">0</h2>
+                <small>Produits disponibles</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i data-lucide="alert-triangle"></i>
+                </div>
+                <p>Stock faible</p>
+                <h2 id="stockFaible">0</h2>
+                <small>Produits à surveiller</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i data-lucide="x-circle"></i>
+                </div>
+                <p>Rupture de stock</p>
+                <h2 id="stockRupture">0</h2>
+                <small>Produits indisponibles</small>
+            </div>
+
+        </section>
+        <section class="panel" style="margin-bottom:20px;">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Catalogue des produits</h3>
+                    <p>Ajouter, modifier, rechercher et supprimer des produits.</p>
+                </div>
+
+                <button class="btn-primary" onclick="ouvrirFormulaire()">
+                    + Ajouter un produit
+                </button>
+            </div>
+            <input
+                type="search"
+                id="recherche"
+                class="search-box"
+                placeholder="Rechercher un produit par son nom..."
+            >
+
+            <div class="product-form" id="productForm">
+
+                <h3 id="formTitle">Ajouter un nouveau produit</h3>
+
+                <form id="formProduit">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Nom du produit</label>
+                            <input type="text" id="nom" placeholder="Ex: Ordinateur HP" required>
+                        </div>
+
+                        <div>
+                            <label>Référence</label>
+                            <input type="text" id="reference" placeholder="Ex: PRD001" required>
+                        </div>
+
+                        <div>
+                            <label>Catégorie</label>
+                            <select id="categorie" required>
+                                <option value="">Choisir une catégorie</option>
+                                <option>Informatique</option>
+                                <option>Accessoires</option>
+                                <option>Bureautique</option>
+                                <option>Électronique</option>
+                                <option>Autres</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Prix d'achat (DH)</label>
+                            <input type="number" id="prixAchat" min="0" step="0.01" required>
+                        </div>
+
+                        <div>
+                            <label>Prix de vente (DH)</label>
+                            <input type="number" id="prixVente" min="0" step="0.01" required>
+                        </div>
+
+                        <div>
+                            <label>Quantité en stock</label>
+                            <input type="number" id="quantite" min="0" required>
+                        </div>
+
+                        <div>
+                            <label>Seuil minimum</label>
+                            <input type="number" id="seuil" min="0" required>
+                        </div>
+
+                        <div>
+                            <label>Description</label>
+                            <input type="text" id="description" placeholder="Description du produit">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Enregistrer</button>
+                        <button type="button" class="btn-cancel" onclick="fermerFormulaire()">Annuler</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Liste des produits</h3>
+                    <p>Consultez les informations de vos produits.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Produit</th>
+                            <th>Catégorie</th>
+                            <th>Prix achat</th>
+                            <th>Prix vente</th>
+                            <th>Quantité</th>
+                            <th>État</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listeProduits"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="messageVide" style="display:none; text-align:center; padding:25px; color:#999;">
+                Aucun produit trouvé.
+            </p>
+
+        </section>
+
+        <footer>
+            © 2026 Smart-AGS - Tous droits réservés.
+        </footer>
+
+    </main>
+
+</div>
+<script src="../js/produits.js"></script>
+
+<script>
+    console.log("PRODUITS.JS FONCTIONNE");
+
+    document.getElementById("date").textContent =
+        new Date().toLocaleDateString("fr-FR");
+
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

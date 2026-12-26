@@ -1,0 +1,25 @@
+# Fichiers sensibles
+.env
+.env.*
+!.env.example
+config/database.php
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Editeurs
+.vscode/
+.idea/
+
+# Fichiers temporaires XAMPP
+tmp/
+temp/
+
+# Sauvegardes
+*.zip
+*.rar
+*.sql.zip

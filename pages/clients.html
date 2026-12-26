@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-AGS | Gestion des clients</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .client-form, .client-list {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+
+        .client-form h2,
+        .client-list h2 {
+            color: #65283f;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 100%;
+            background: white;
+        }
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #65283f;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .primary-btn:hover {
+            background: #843653;
+        }
+
+        .search-input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            max-width: 300px;
+            width: 100%;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #65283f;
+            color: white;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .edit-btn {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .delete-btn {
+            background: #f8d7da;
+            color: #b02a37;
+        }
+
+        .stat-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        @media(max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link active">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong id="nomUtilisateur">Utilisateur</strong>
+                <small id="roleUtilisateur">Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Gestion des clients</h2>
+                <p>Gérez les informations et les coordonnées des clients.</p>
+            </div>
+            <span id="date" class="date"></span>
+        </header>
+
+        <section class="welcome">
+            <h1>
+                <i data-lucide="users"></i>
+                Gestion des clients
+            </h1>
+            <p>Gérer les informations et les coordonnées des clients.</p>
+        </section>
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i data-lucide="users"></i>
+                </div>
+                <h3>Total clients</h3>
+                <p id="totalClients">0</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i data-lucide="user-check"></i>
+                </div>
+                <h3>Clients actifs</h3>
+                <p id="clientsActifs">0</p>
+            </div>
+
+        </section>
+        <section class="client-form">
+
+            <h2>
+                <i data-lucide="user-plus"></i>
+                Ajouter un client
+            </h2>
+
+            <form id="formClient">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="nomClient">Nom complet</label>
+                        <input type="text" id="nomClient" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="typeClient">Type de client</label>
+                        <select id="typeClient">
+                            <option value="Particulier">Particulier</option>
+                            <option value="Entreprise">Entreprise</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="iceClient">ICE / Identifiant</label>
+                        <input type="text" id="iceClient">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephoneClient">Téléphone</label>
+                        <input type="tel" id="telephoneClient" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailClient">Email</label>
+                        <input type="email" id="emailClient" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adresseClient">Adresse</label>
+                        <input type="text" id="adresseClient" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="villeClient">Ville</label>
+                        <input type="text" id="villeClient" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statutClient">Statut</label>
+                        <select id="statutClient">
+                            <option value="Actif">Actif</option>
+                            <option value="Inactif">Inactif</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn" id="btnClient">
+                    <i data-lucide="save"></i>
+                    Ajouter le client
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- LISTE CLIENTS -->
+        <section class="client-list">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+
+                <h2>
+                    <i data-lucide="contact"></i>
+                    Liste des clients
+                </h2>
+
+                <input
+                    type="search"
+                    id="rechercheClient"
+                    class="search-input"
+                    placeholder="Rechercher un client..."
+                >
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Type</th>
+                            <th>Téléphone</th>
+                            <th>Email</th>
+                            <th>Ville</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listeClients"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Smart-AGS - Gestion intelligente des stocks.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/clients.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

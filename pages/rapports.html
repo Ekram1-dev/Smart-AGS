@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart-AGS - Rapports</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #65283f;
+            margin-bottom: 6px;
+        }
+
+        .btn-print {
+            background: #65283f;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .btn-print:hover {
+            background: #813650;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+        }
+
+        .report-card h3 {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .report-card p {
+            color: #65283f;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .report-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+        }
+
+        .report-section h2 {
+            color: #65283f;
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .report-table th {
+            background: #65283f;
+            color: white;
+        }
+
+        .empty-report {
+            text-align: center;
+            color: #777;
+            padding: 18px;
+        }
+
+        .report-note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .etat-stock {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .etat-stock.normal {
+            background: #e5f5eb;
+            color: #23834b;
+        }
+
+        .etat-stock.faible {
+            background: #fff1d9;
+            color: #a56800;
+        }
+
+        .etat-stock.rupture {
+            background: #fde8e8;
+            color: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .report-section {
+                overflow-x: auto;
+            }
+
+            .report-table {
+                min-width: 650px;
+            }
+        }
+
+        @media print {
+            .sidebar,
+            .topbar,
+            .btn-print {
+                display: none !important;
+            }
+
+            .app,
+            .main {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .report-card,
+            .report-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+
+            .report-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>Smart-AGS</h2>
+                <small>STOCK MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-link">
+                <i data-lucide="layout-dashboard"></i>
+                <b>Dashboard</b>
+            </a>
+
+            <a href="produits.html" class="menu-link">
+                <i data-lucide="package"></i>
+                <b>Produits</b>
+            </a>
+
+            <a href="categories.html" class="menu-link">
+                <i data-lucide="tags"></i>
+                <b>Catégories</b>
+            </a>
+
+            <a href="entrees.html" class="menu-link">
+                <i data-lucide="package-plus"></i>
+                <b>Entrées de stock</b>
+            </a>
+
+            <a href="ventes.html" class="menu-link">
+                <i data-lucide="shopping-cart"></i>
+                <b>Ventes</b>
+            </a>
+
+            <a href="alertes.html" class="menu-link">
+                <i data-lucide="bell-ring"></i>
+                <b>Alertes de stock</b>
+            </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="clients.html" class="menu-link">
+                <i data-lucide="users"></i>
+                <b>Clients</b>
+            </a>
+
+            <a href="fournisseurs.html" class="menu-link">
+                <i data-lucide="truck"></i>
+                <b>Fournisseurs</b>
+            </a>
+
+            <a href="utilisateurs.html" class="menu-link">
+                <i data-lucide="user-round"></i>
+                <b>Utilisateurs</b>
+            </a>
+
+            <a href="entreprises.html" class="menu-link">
+                <i data-lucide="building-2"></i>
+                <b>Entreprises</b>
+            </a>
+
+            <a href="rapports.html" class="menu-link active">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <b>Rapports</b>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+
+            <div class="user-info">
+                <strong id="sidebarNomUtilisateur">Utilisateur</strong>
+                <small id="sidebarRoleUtilisateur">Smart-AGS</small>
+            </div>
+        </div>
+
+    </aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>Rapports et statistiques</div>
+            <div id="date"></div>
+        </header>
+        <section class="page-header">
+
+            <div>
+                <h1>Rapports et statistiques</h1>
+                <p>Vue générale de l'activité de Smart-AGS</p>
+            </div>
+
+            <button class="btn-print" onclick="window.print()">
+                <i data-lucide="printer"></i>
+                Imprimer le rapport
+            </button>
+
+        </section>
+        <section class="report-grid">
+
+            <div class="report-card">
+                <h3>Total des produits</h3>
+                <p id="rapportProduits">0</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Quantité totale en stock</h3>
+                <p id="rapportStock">0</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Nombre de ventes</h3>
+                <p id="rapportNombreVentes">0</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Chiffre d'affaires</h3>
+                <p id="rapportCA">0 DH</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Valeur des entrées</h3>
+                <p id="rapportValeurEntrees">0 DH</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Nombre de clients</h3>
+                <p id="rapportClients">0</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Nombre de fournisseurs</h3>
+                <p id="rapportFournisseurs">0</p>
+            </div>
+
+            <div class="report-card">
+                <h3>Nombre d'entreprises</h3>
+                <p id="rapportEntreprises">0</p>
+            </div>
+
+        </section>
+        <section class="report-section">
+
+            <h2>État du stock</h2>
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Référence</th>
+                        <th>Quantité</th>
+                        <th>Seuil minimum</th>
+                        <th>État</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableauStock">
+                    <tr>
+                        <td colspan="5" class="empty-report">
+                            Chargement des produits...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+        <section class="report-section">
+
+            <h2>Dernières ventes</h2>
+
+            <table class="report-table">
+
+                <thead>
+                    <tr>
+                        <th>Numéro</th>
+                        <th>Produit</th>
+                        <th>Client</th>
+                        <th>Quantité</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableauVentes">
+                    <tr>
+                        <td colspan="6" class="empty-report">
+                            Chargement des ventes...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+        <p class="report-note">
+            Les statistiques et les rapports sont générés automatiquement
+            à partir des données enregistrées dans la base de données Smart-AGS.
+        </p>
+        <footer class="report-note">
+            © 2026 Smart-AGS — Gestion intelligente des stocks et des ventes.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/rapports.js"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
