@@ -35,6 +35,3 @@ Elle permet de centraliser les informations, de suivre les mouvements de stock e
 8. Accéder à l'application depuis le navigateur :
 
 `http://localhost/Smart-AGS/`
-
-## Auteur
-Projet de fin d'études – Développement informatique.
